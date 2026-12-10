@@ -5,7 +5,7 @@ downloads are on the [releases page](https://github.com/alirabbani97/throbac-rel
 the versions before 1.0.0 are listed here for the record.
 An installed throbac offers each new version through the **Update** button in the tab row.
 
-## 2.1.0 (2026-12-09)
+## 2.1.0 (2026-12-10)
 
 ### New
 - **Linux downloads**: two files on the releases page, for Ubuntu 22.04 or newer:
