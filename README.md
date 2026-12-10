@@ -88,6 +88,7 @@ throbac needs **Claude Code**, installed separately: it doesn't come with throba
 - **A log for troubleshooting**: what throbac did (tabs, view switches, updates, errors; never your prompts or files). Settings → About opens it or copies its end to send.
 - A **viewer and editor** for text files that docks beside the chat, widens over the window, or tucks into the status line: Markdown rendered; `.txt`, logs, config and code as they are, with line numbers; binary files refused, very large ones shown in part. File paths in the chat are clickable.
 - A **welcome tour** on the first run (Help → Welcome tour any time).
+- **Claude Code check**: when Claude Code isn't installed, throbac says so and shows the steps to install it, then checks again.
 - **Automatic updates** from this page, each a numbered version with a [changelog](CHANGELOG.md). After an update, a notification offers **What's new**, and **Show me** points at each change to the window.
 - **Safer on a busy PC**: a memory guard that warns when throbac, a tab or the PC's free memory passes a limit (and saves a report), a prompt after an unexpected close, and a Claude Code update that throbac can't read yet falls back to Claude's own screen instead of breaking.
 
