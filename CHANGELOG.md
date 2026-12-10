@@ -5,6 +5,17 @@ downloads are on the [releases page](https://github.com/alirabbani97/throbac-rel
 the versions before 1.0.0 are listed here for the record.
 An installed throbac offers each new version through the **Update** button in the tab row.
 
+## 2.2.0 (2026-12-10)
+
+### New
+- **Tells you when Claude Code isn't installed**: throbac runs Claude Code, which you install
+  separately. When it can't find it, a notice shows how:
+  1. Open a terminal (on Windows, PowerShell).
+  2. Run Anthropic's installer: the notice shows the command.
+  3. Run `claude` once and sign in.
+  4. Press **Check again**. throbac also looks again each time you come back to its window.
+  - Settings → General → Updates says "Not installed" until then.
+
 ## 2.1.0 (2026-12-10)
 
 ### New
