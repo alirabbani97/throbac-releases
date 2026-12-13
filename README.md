@@ -65,7 +65,7 @@ throbac needs **Claude Code**, installed separately: it doesn't come with throba
 - **Workspaces**: one per project folder, each with any number of tabs: Claude sessions and real terminal tabs (PowerShell, cmd and others). Sessions keep running when you switch. Right-click a workspace for its menu.
 - **Split panes** (`Ctrl+\`): a shell beside or below any tab, in the same folder.
 - **Tabs that stay readable**: an icon shows each tab's state (Claude idle ✳, working ◐, waiting for a limit ↻, or a shell `>`), names keep their first words (a shell shows its parent and folder), a line separates the tabs, the model shows on Claude tabs, and when there are more tabs than room, the mouse wheel steps through them and **▾** lists the rest.
-- **New Claude tabs** start in the permission mode you pick in Settings, and idle tabs can **sleep** after a set time to free memory (the next message wakes them).
+- **New Claude tabs** start in the permission mode you pick in Settings (Manual, Accept edits, Plan or Auto), or the one you last picked in a tab. Idle tabs can **sleep** after a set time to free memory (off by default; the next message wakes them).
 - **Quitting asks first** when tabs are busy, listing what is running and what is idle; every tab resumes next time.
 - **Colour-coded workspaces**, and badges when a background workspace is waiting on you.
 - **Workspace profiles**, each with its own coloured icon: Standard, Heavy (local LLMs, image and video work), Research and Tasking (long unattended jobs). A profile sets how a workspace sleeps, alerts, auto-continues and keeps the PC awake. Pick one from its icon, its header, its menu, or Settings → Workspace profiles.
@@ -73,7 +73,7 @@ throbac needs **Claude Code**, installed separately: it doesn't come with throba
 - Folder, repo and git branch in each tab's header.
 
 ### Sidebar
-- **Usage**: your 5-hour session and weekly limits with reset times (24-hour or AM/PM), and the context window used by each tab. The status bar adds the model, effort and session cost.
+- **Usage**: your 5-hour session and weekly limits with reset times, in Chat and Native tabs alike (24-hour or AM/PM), and the context window used by each tab. The status bar adds the model, effort and session cost.
 - **Auto-continue after usage limits**: when the limit stops a Claude tab mid-work, throbac sends it a short prompt a minute after the limit resets, and once more five minutes later if nothing started. No model calls while it waits. On by default; turn it off for a workspace, a tab, or everywhere.
 - **Keeps the PC awake** while throbac runs, so a waiting tab isn't stranded by automatic sleep. The screen still turns off and locks, and you can still sleep the PC yourself; if it slept past a reset, throbac asks before continuing. On Windows it can also wake the PC for the reset.
 - **Side quest**: ask side questions about a session without adding anything to it, on Haiku at high effort to start with (any model and effort from its menu).
@@ -83,7 +83,7 @@ throbac needs **Claude Code**, installed separately: it doesn't come with throba
 ### Everything else
 - **Notifications**: sounds when Claude needs you (repeating until you're back) and a chime when a reply finishes in a tab you aren't looking at, plus Windows notifications.
 - **Command palette** (Ctrl+Shift+P), VS Code-style shortcuts, and a built-in guide (press `?`).
-- **Themes**: throbac (high-contrast black and white), Claude Light and Claude Dark, picked from small previews in Settings. Whole-UI zoom too.
+- **Themes**: throbac (high-contrast black and white), Warm Light and Warm Dark, picked from small previews in Settings. Whole-UI zoom too.
 - **Image store clean-up**: pasted and dropped images that nothing uses any more go after 30 days by themselves, or now from Settings (it asks first).
 - **A log for troubleshooting**: what throbac did (tabs, view switches, updates, errors; never your prompts or files). Settings → About opens it or copies its end to send.
 - A **viewer and editor** for text files that docks beside the chat, widens over the window, or tucks into the status line: Markdown rendered; `.txt`, logs, config and code as they are, with line numbers; binary files refused, very large ones shown in part. File paths in the chat are clickable.
