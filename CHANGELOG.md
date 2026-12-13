@@ -5,6 +5,40 @@ downloads are on the [releases page](https://github.com/alirabbani97/throbac-rel
 the versions before 1.0.0 are listed here for the record.
 An installed throbac offers each new version through the **Update** button in the tab row.
 
+## 2.3.0 (2026-12-14)
+
+### New
+- **Auto permission mode** <!-- show: settings-general -->
+  - Settings → Claude tabs → New Claude tabs now offers **Auto**, beside Manual, Accept edits and
+    Plan. It works on models that have it; on others Claude says no and the tab keeps its mode.
+  - The mode you pick in a tab (Shift+Tab, or its mode label) becomes the one new tabs start in.
+- **Usage limits in Native tabs** <!-- show: usage -->
+  - The Usage panel now reads your 5-hour and weekly limits from Claude's own status line in
+    Native tabs, with their reset times, so it no longer needs a Chat tab open.
+  - throbac also stops starting a hidden Claude just to ask for them.
+
+### Changed
+- **Idle tabs no longer sleep by default** <!-- show: settings-general -->
+  - A sleeping tab's Claude is ended, so other sessions couldn't reach it. New installs now
+    keep tabs awake; turn sleep on in Settings → Claude tabs (5, 15, 30 or 60 minutes).
+  - An existing install keeps the time in its settings: pick **Never** there to turn it off.
+  - The Heavy and Research workspace profiles still sleep idle tabs, as before.
+- **Themes renamed:** Claude Light and Claude Dark are now **Warm Light** and **Warm Dark**.
+  They look the same, and your choice stays.
+
+### Fixed
+- **Auto-continue after the usage limit**: a tab the limit stopped could fall asleep while it
+  waited, and then the continue prompt was lost. It now wakes the tab first.
+- **Signed out**: when Claude's login is gone or refused, the chat now says so:
+  1. Type /login in the tab and sign in.
+  2. Send your message again.
+- **Questions with "pick any"**: Enter now ticks the option under the cursor (and a second
+  Enter moves on), so you can pick several by keyboard, also after going back to a question.
+  The Next button always moves on.
+- **Voice after a login change or a Claude Code update**: voice no longer blames your network
+  when its login was refused. It starts afresh with your current login on the next press, and
+  after an update it moves to the new Claude Code by itself.
+
 ## 2.2.0 (2026-12-10)
 
 ### New
