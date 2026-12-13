@@ -5,6 +5,27 @@ downloads are on the [releases page](https://github.com/alirabbani97/throbac-rel
 the versions before 1.0.0 are listed here for the record.
 An installed throbac offers each new version through the **Update** button in the tab row.
 
+## 2.4.0 (2026-12-14)
+
+### New
+- **Live token count while Claude works** <!-- show: chat-input -->
+  - The working line above the input now shows how much Claude has written this turn, as in
+    Claude's own screen: *✻ Pondering… 12s · ↓ 1.2k tokens · Esc to interrupt*.
+  - It counts up as the reply streams in, and is exact as each message ends.
+
+### Changed
+- **"Other" answers are typed on the question card** <!-- show: chat-input -->
+  1. Click **Other…** (or press its number): a box opens on the card, under the options.
+  2. Type your answer; Enter or **Next** keeps it.
+  3. Esc goes back to the options.
+  - The chat's input and what you had typed there stay as they were.
+
+### Fixed
+- **Questions with one answer**: picking **Other…** now unticks the option picked before, and
+  picking an option drops a typed answer.
+- **Low-memory notice and the welcome tour** no longer say idle tabs sleep, since 2.3.0 turned
+  sleep off by default.
+
 ## 2.3.0 (2026-12-14)
 
 ### New
