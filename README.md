@@ -46,6 +46,7 @@ throbac needs **Claude Code**, installed separately: it doesn't come with throba
 - **A readable conversation.** Claude's replies with Markdown, tables, syntax-highlighted code and diffs, in a centred column.
 - **Steps, not noise.** The tool calls of each turn (commands, reads, edits, searches) fold into one line, such as *"14 steps · 6 commands, 4 reads, 2 edits"*. The **Steps** sidebar lists them newest first, with what each took; each folded line shows its time, and Claude's reply shows how long the turn worked (work left running in the background is listed on its own).
 - **Permission cards.** When Claude asks to run a command, edit a file, ask a question or approve a plan, you answer on a card (a question's own answer is typed right on it). The full command is always shown, and keys are ignored for a moment after a card appears so nothing is approved by accident.
+- **While Claude works**, the line above the input shows how long the turn has run and the tokens written so far. A message you send meanwhile waits for Claude's current step; **Send now** gives it to Claude at once.
 - **Background tasks at a glance.** Commands and agents Claude runs in the background show above the input, with how long they've run, plus **Show** and **Stop**.
 - **Model, effort and permission mode** pickers. Shift+Tab cycles the mode, as in Claude Code.
 - **A rich input box.** `/` commands, `@` file mentions, Tab completion from the conversation, prompt history (↑ ↓), and paste images and screenshots straight in (Ctrl+V).
