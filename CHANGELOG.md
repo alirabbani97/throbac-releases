@@ -5,6 +5,15 @@ downloads are on the [releases page](https://github.com/alirabbani97/throbac-rel
 the versions before 1.0.0 are listed here for the record.
 An installed throbac offers each new version through the **Update** button in the tab row.
 
+## 2.5.0 (2026-12-14)
+
+### New
+- **Send now for a message sent while Claude works** <!-- show: chat-input -->
+  - A message you send mid-turn waits until Claude finishes its current step. The working line
+    now says so: *· 1 message waiting*.
+  - Click **Send now** beside it and Claude reads it at once, as Claude's own Ctrl+X Ctrl+S
+    does. Commands it was running carry on in the background where they can.
+
 ## 2.4.0 (2026-12-14)
 
 ### New
