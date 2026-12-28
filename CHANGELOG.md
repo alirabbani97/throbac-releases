@@ -5,6 +5,177 @@ downloads are on the [releases page](https://github.com/alirabbani97/throbac-rel
 the versions before 1.0.0 are listed here for the record.
 An installed throbac offers each new version through the **Update** button in the tab row.
 
+## 2.15.2 (2026-12-22)
+
+### Fixed
+- **Only what you send shows as your message**
+  - A command's result ("Set model to…") no longer shows as yours in the Chat view.
+  - Nor does the summary Claude writes for itself after a compaction, or "[Request interrupted by user]".
+  - Nor what Claude tells its subagents, or background tasks' notes.
+  - They also stay out of ↑ history, the Rewind list, tab and session names, and suggestions.
+  - A command that answers only this way shows its answer as a reply.
+- **A tab no longer looks busy after you change its model while it's idle**
+
+## 2.15.1 (2026-12-22)
+
+### Fixed
+- **Voice tells you sooner when it isn't connected**
+  - 4 seconds into a hold with no words, the hint says "no words coming through · voice may not be connected".
+  - After a failed connection: what you said in that hold wasn't heard; hold Space again.
+  - After 3 failures in 5 minutes: your network or Claude's voice service may be down; typing still works.
+- **Third-party notices in every download**
+  - THIRD-PARTY-NOTICES.txt beside throbac: the crates it's built with, its fonts (Manrope, JetBrains Mono) and Microsoft's ConPTY, with their licenses.
+
+## 2.15.0 (2026-12-21)
+
+### New
+- **Sleep a tab, or keep it awake** <!-- show: tab-strip -->
+  1. Right-click a Claude tab in the Chat view.
+  2. **Sleep now** closes its Claude to free memory; the conversation stays, and your next message wakes it.
+  3. **Never sleep** keeps that tab awake whatever its workspace's profile says (click again to follow it).
+  - Sleep now is there while the tab is idle.
+
+## 2.14.0 (2026-12-21)
+
+### New
+- **Move a tab into another workspace** <!-- show: workspace-panel -->
+  1. Drag the tab (from the tab row or the panel) onto another open workspace in the panel.
+  2. Let go on its card to put it last, or on one of its tabs to put it there.
+  - It keeps running; its Claude or shell isn't restarted.
+  - It takes that workspace's profile from then on: idle sleep, memory limit, shell history.
+  - A white line shows where it lands.
+
+## 2.13.0 (2026-12-21)
+
+### Improved
+- **Workspace profiles reworked** <!-- show: settings-profiles -->
+  - <!-- icon: dumbbell --> Heavy: Claude tabs never sleep; a tab may use up to 90% of RAM; full shell history.
+  - <!-- icon: book --> Research: a tab may use up to 40% of RAM; 2,000 lines of shell history; sounds play.
+  - <!-- icon: bolt --> Tasking: a tab may use up to 40% of RAM.
+  - <!-- icon: checklist --> Standard: Settings' per-tab limit, now 50% by default (a setting still at the old 40% moves to 50%).
+  - Auto-continue, keeping the PC awake and sounds are now the same for every profile: Settings.
+  - The profile table drops those rows.
+- **Workspace overrides**
+  - The workspace's own switches are called workspace overrides, set in its header or ⋯ menu.
+  - They still win over its profile and Settings.
+
+## 2.12.0 (2026-12-18)
+
+### New
+- **A note suggesting throbac's MCP server** <!-- show: settings-claude -->
+  1. A couple of minutes after throbac opens, it asks Claude Code whether the server is added.
+  2. If it isn't, a note offers **Add to Claude Code…** (the same confirm as in Settings).
+  3. **Don't ask again** stops the note, and says where to add it later: Settings → Claude tabs.
+  - × closes it until throbac's next start.
+  - No note when Claude Code isn't installed.
+  - config.toml: `mcp_nudge = false` is Don't ask again.
+
+## 2.11.2 (2026-12-15)
+
+### Fixed
+- **MCP search with some letters**
+  - `search_notes` and `search_pins` no longer stop throbac's MCP server when a note has letters
+    whose lowercase form is longer (such as İ).
+- **File names on Windows**
+  - Saving an asset or a note into a project refuses a name with `\` or a drive (`C:`), as it
+    already refused `/`: the file always lands in the folder shown.
+- **Wording**
+  - "1 alias loaded" and "1 process" in place of "1 aliases" and "1 processes".
+  - The low-memory notice quotes Windows' "paging file" message on Windows only.
+  - Browse… and Save on Linux without zenity say to install it with your package manager.
+- **Open source**
+  - Pull requests get checked: format, clippy and tests on Linux and Windows.
+  - CONTRIBUTING.md and SECURITY.md, with bug and feature forms for issues.
+
+## 2.11.1 (2026-12-15)
+
+### Fixed
+- **Neovim opens in a shell tab**
+  - With Neovim as the editor, "Open in …" starts a new shell tab in the file's folder running
+    it, as Settings says. Before, it only showed a notice.
+- **Safer saving**
+  - A workspaces, pins, notes or assets file that can't be read is backed up before throbac
+    starts fresh. If the backup fails, throbac never saves over it.
+  - A second problem keeps the first backup.
+  - Settings, the status line and aliases save whole or not at all, so a crash mid-save can't
+    cut them off.
+  - Resetting the status-line layout stops if its backup can't be made.
+- **Tidier menus and names**
+  - The `/` menu tags throbac's own commands THROBAC (it still said TERMCODE).
+  - The "+" menu no longer lists SSH remote, which isn't built.
+  - config.toml writes `guard_throbac` (the old `guard_termcode` is still read).
+
+## 2.11.0 (2026-12-15)
+
+### New
+- **throbac's MCP server: Claude can find your notes, pins and assets** <!-- show: settings-claude -->
+  1. Settings → Claude tabs → **Add to Claude Code…**, then confirm.
+  2. Ask Claude things like "where is my note on the codec plan?" or "which workspace has the bytes docs?"
+  - Claude gets four read-only tools: list workspaces, find notes, find pins, find assets.
+  - It can't change anything in throbac.
+  - Claude Code starts it itself (`throbac --mcp`); nothing listens on the network.
+  - Added for all your projects; open Claude tabs see it after they restart.
+  - **Remove from Claude Code** in the same place takes it off.
+
+## 2.10.0 (2026-12-15)
+
+### New
+- **Files: the workspace's folder in the panel** <!-- show: workspace-files -->
+  - **Files** beside **Workspaces** at the top of the panel shows the current workspace's folder
+    as a tree.
+  - Click a folder to open or close it; click a file to open it (text in the viewer, anything
+    else shown in its folder).
+  - ↻ reads the folders again; so does clicking Files.
+  - Hidden files and generated folders (node_modules, target…) are dim.
+
+## 2.9.0 (2026-12-15)
+
+### New
+- **MCP tab in the sidebar** <!-- show: mcp -->
+  - The shown Claude tab's MCP servers, as its session started with them.
+  - Each with its status, and how many tools it gives Claude when it lists them.
+  - A Native tab's servers are in Claude's own /mcp there.
+  - The tab's count is the servers that need a look (not connected).
+- **Choose and order the sidebar's tabs** <!-- show: sidebar-tabs -->
+  1. Click ⋯ at the right of the sidebar's tab row.
+  2. Click a tab's name to show or hide it; ← → move it.
+  3. Usage (under the tabs) can be turned off there too.
+  - Kept between runs. The command palette has it as "Sidebar: choose and order tabs…".
+
+## 2.8.0 (2026-12-15)
+
+### Changed
+- **Workspace cards read as three parts** <!-- show: workspace-panel -->
+  - More room around a workspace's name and its tab list.
+  - A tighter footer, lower down, under its line.
+  - A little space between workspaces.
+- **Notes: "+" makes a note** <!-- show: notes -->
+  - It sits left of the search, so the search box has more room.
+
+## 2.7.0 (2026-12-15)
+
+### New
+- **Workspace profiles as a table** <!-- show: settings-profiles -->
+  - One column per profile, with what it's for above its name.
+  - One row per setting it changes: idle sleep, auto-continue, keeping the PC awake, the memory
+    limit, low-memory alerts, sounds and shell history.
+  - Grey values follow Settings.
+  - Settings → Workspace profiles: pick a workspace, then click a profile's name.
+  - The profile dialog (a workspace's icon or header tag) shows the same table.
+
+### Changed
+- **Settings: each setting's controls sit right under its words** <!-- show: settings-alerts -->
+  - They used to float on the right, away from the setting they belong to.
+
+## 2.6.0 (2026-12-15)
+
+### New
+- **throbac is open source** <!-- show: settings-about -->
+  - Free, under the MIT license or Apache 2.0, your choice.
+  - The code: [github.com/alirabbani97/throbac](https://github.com/alirabbani97/throbac).
+  - Settings → About → **Open on GitHub** opens it.
+  - Bugs and ideas now go to the code's repo, where pull requests are welcome too.
+
 ## 2.5.0 (2026-12-14)
 
 ### New
