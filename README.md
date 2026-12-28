@@ -56,7 +56,7 @@ throbac needs **Claude Code**, installed separately: it doesn't come with throba
 - **Resume any session.** A searchable list of your past Claude Code sessions for the folder.
 - **Find** (Ctrl+F) across the chat and its steps, plus copy and pin on any message, and **Go to line** (Ctrl+G).
 - **Voice input.** Click the mic under the input (or hold Space in it) and talk; your words go in at the cursor for you to edit and send (Esc stops it and keeps them). It uses Claude Code's own dictation, so it needs a Claude.ai login. Settings → Voice turns it off or picks when its engine starts.
-- **Annotate images** from Assets: rectangles, ellipses, arrows, freehand and numbered notes, sent to Claude with the original and the list of notes; zoom in (Ctrl + scroll or double-click) to mark small details.
+- **Annotate images** from Assets: rectangles, ellipses, arrows, freehand and numbered notes, sent to Claude with the original and the list of notes; zoom in (Ctrl + scroll or double-click) to mark small details. Closing with unsaved marks asks first.
 
 ### Claude's own screen, one click away (Native view)
 - Every Claude tab switches between **Chat | Native**, and Claude resumes in the other view by itself. Native is Claude Code's own terminal interface, with mouse-wheel scrolling and image paste.
@@ -81,10 +81,10 @@ throbac needs **Claude Code**, installed separately: it doesn't come with throba
 - **Keeps the PC awake** while throbac runs, so a waiting tab isn't stranded by automatic sleep. The screen still turns off and locks, and you can still sleep the PC yourself; if it slept past a reset, throbac asks before continuing. On Windows it can also wake the PC for the reset.
 - **Side quest**: ask side questions about a session without adding anything to it, on Haiku at high effort to start with (any model and effort from its menu).
 - **Assets**: the images, documents and links a chat used or made, in three lists (Images, Docs, Links), for this tab, this workspace or all. Docs also lists the project's own docs (Markdown and text at its root and in `docs/`, minus what git ignores), and picks up new ones, from a `git pull` say, on its own. Images as thumbnails, a list or details (size, pixels, when, where from). Drop files on the panel or paste to add them; select several to drag into the chat together; save one to the project.
-- **Pins** and **Notes**: snippets you keep, and notes for a tab or a whole workspace. Click a pin to go to it: its message, or its text found in the chat or terminal. One search box with the tab · workspace · all switch inside it.
+- **Pins** and **Notes**: snippets you keep, and notes for a tab or a whole workspace. Click a pin to go to it: its message, or its text found in the chat or terminal. One search box with the tab · workspace · all switch inside it. The lock on a note marks it as private: Claude's throbac tools can't see it (a mark, not encryption).
 - **Files**: the workspace's folder as a tree beside the workspace list; click a file to open it.
 - **MCP**: the shown Claude tab's MCP servers, each with its status (connected, needs auth, failed) and how many tools it gives Claude (Chat view).
-- **throbac's MCP server**: one click in Settings adds it to Claude Code, so Claude can find your workspaces, notes, pins and assets ("where is my note on…"). Read-only, and Claude Code starts it itself: nothing listens on the network. Until it's added, a note a little after start offers it (with Don't ask again).
+- **throbac's MCP server**: one click in Settings adds it to Claude Code, so Claude can find your workspaces, notes, pins and assets ("where is my note on…"). Asked to, it also changes throbac for you: some settings, a workspace's profile, auto-continue and sound, or which workspace or tab is on screen, with a notice each time; never the permission mode, voice, or commands that run by themselves. Private notes, and whatever looks like a key or token, stay hidden from it. Claude Code starts it itself: nothing listens on the network. Until it's added, a note a little after start offers it (with Don't ask again).
 - **Your sidebar, your way**: the ⋯ in its tab row shows, hides and reorders the tabs, and turns the Usage section on or off.
 
 ### Everything else
