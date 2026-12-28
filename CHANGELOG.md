@@ -5,6 +5,42 @@ downloads are on the [releases page](https://github.com/alirabbani97/throbac-rel
 the versions before 1.0.0 are listed here for the record.
 An installed throbac offers each new version through the **Update** button in the tab row.
 
+## 2.16.0 (2026-12-29)
+
+### New
+- **Claude can change things in throbac when you ask** <!-- show: settings-claude -->
+  - **Added throbac's MCP server already?** It was read-only until now; from this version it can also do this. Settings → Claude tabs removes it.
+  - Ask in any Claude tab: "set this workspace to Heavy", "mute the sounds", "show the website tab".
+  - Settings: theme, zoom, clock, sounds and notifications, keep awake, auto-continue, sleep time, memory limits.
+  - A workspace: its profile, and its own auto-continue and sound.
+  - What's on screen: another workspace or tab, but not while you type or have a dialog open.
+  - It happens at once, and a notice says what changed.
+  - Never the permission mode, voice, closing tabs, or commands that run by themselves.
+  - It needs throbac's MCP server (Settings → Claude tabs) and throbac open. Open Claude tabs get it after a restart.
+- **Private notes** <!-- show: notes -->
+  - <!-- icon: lock --> The lock on a note's row, or **Mark as private** in the note's ▾ menu. Click it again to undo.
+  - Claude's throbac tools then only say that there is a private note: no title, text or file.
+  - A note that looks like it holds a key or token asks if you want to mark it.
+  - It's a mark, not encryption: the file stays readable on your PC.
+
+### Changed
+- **What looks like a secret stays hidden from Claude's throbac tools**
+  - Notes and pins with a key or token in them, now also Figma and Discord ones.
+  - Files like `.env`, `id_rsa`, `*.pem` and `credentials.json`.
+  - Links with a token in the address.
+  - Claude only sees how many there are.
+
+### Fixed
+- **Esc or × no longer throws away marks on an image without asking**
+  - Unsaved marks: throbac asks before it discards them.
+  - Contributed by @Vuap12 (alirabbani97/throbac#14). Thank you!
+- **Claude's throbac tools say what they found more clearly**
+  - A picture is called an image, not a file.
+  - An empty note says "(empty)", and a missing one "(file missing)".
+  - Workspaces and tabs show their ids, so two with the same name can be told apart.
+  - Tab names no longer start with Claude Code's status marks (✳, ◐).
+- **Fewer false alarms about secrets**: long file paths and names no longer count as one.
+
 ## 2.15.2 (2026-12-22)
 
 ### Fixed
