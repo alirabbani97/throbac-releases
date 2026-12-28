@@ -2,12 +2,14 @@
 
 **throbac** is a fast, lightweight desktop app for working with [Claude Code](https://code.claude.com), Anthropic's AI coding agent. It shows your Claude Code sessions as a clean chat with permission cards, a steps sidebar and live usage limits. Your workspaces, terminal tabs and Claude's own screen are all in one window. It's written in Rust and drawn on the GPU, not Electron, so it starts quickly and stays light.
 
+throbac is **free and open source** (MIT or Apache 2.0). The code is at **[alirabbani97/throbac](https://github.com/alirabbani97/throbac)**; this repo holds the downloads.
+
 throbac was called **termcode** before version 2.0. Installed termcode? Its Update button brings you here, and your workspaces and settings come along.
 
 [![Download for Windows](https://img.shields.io/badge/Download-throbac--setup.exe-2ea44f?style=for-the-badge&logo=windows)](https://github.com/alirabbani97/throbac-releases/releases/latest/download/throbac-setup.exe)
 [![Download for Linux](https://img.shields.io/badge/Download-.deb-2ea44f?style=for-the-badge&logo=ubuntu)](https://github.com/alirabbani97/throbac-releases/releases/latest/download/throbac-linux-amd64.deb)
 [![Latest version](https://img.shields.io/github/v/release/alirabbani97/throbac-releases?label=latest&style=for-the-badge)](https://github.com/alirabbani97/throbac-releases/releases/latest)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge)](LICENSE)
+[![License: MIT or Apache 2.0](https://img.shields.io/badge/License-MIT%20or%20Apache%202.0-blue?style=for-the-badge)](https://github.com/alirabbani97/throbac#license)
 
 > ⭐ **If throbac is useful to you, please star this repo**, and **watch it** (Watch → Custom → Releases) to hear about new builds. Stars help other Claude Code users find it.
 
@@ -63,13 +65,13 @@ throbac needs **Claude Code**, installed separately: it doesn't come with throba
 - Native tabs tell you when Claude **needs you** (a permission or question) or **finished**. A mark appears on the exact tab, with a sound and a Windows notification.
 
 ### Workspaces and terminals
-- **Workspaces**: one per project folder, each with any number of tabs: Claude sessions and real terminal tabs (PowerShell, cmd and others). Sessions keep running when you switch. Right-click a workspace for its menu.
+- **Workspaces**: one per project folder, each with any number of tabs: Claude sessions and real terminal tabs (PowerShell, cmd and others). Sessions keep running when you switch. Drag a tab onto another workspace in the panel to move it there, running, under that workspace's profile. Right-click a workspace for its menu.
 - **Split panes** (`Ctrl+\`): a shell beside or below any tab, in the same folder.
 - **Tabs that stay readable**: an icon shows each tab's state (Claude idle ✳, working ◐, waiting for a limit ↻, or a shell `>`), names keep their first words (a shell shows its parent and folder), a line separates the tabs, the model shows on Claude tabs, and when there are more tabs than room, the mouse wheel steps through them and **▾** lists the rest.
-- **New Claude tabs** start in the permission mode you pick in Settings (Manual, Accept edits, Plan or Auto), or the one you last picked in a tab. Idle tabs can **sleep** after a set time to free memory (off by default; the next message wakes them).
+- **New Claude tabs** start in the permission mode you pick in Settings (Manual, Accept edits, Plan or Auto), or the one you last picked in a tab. Idle tabs can **sleep** after a set time to free memory (off by default; the next message wakes them). Right-click a tab to put it to sleep now, or to keep that one tab awake.
 - **Quitting asks first** when tabs are busy, listing what is running and what is idle; every tab resumes next time.
 - **Colour-coded workspaces**, and badges when a background workspace is waiting on you.
-- **Workspace profiles**, each with its own coloured icon: Standard, Heavy (local LLMs, image and video work), Research and Tasking (long unattended jobs). A profile sets how a workspace sleeps, alerts, auto-continues and keeps the PC awake. Pick one from its icon, its header, its menu, or Settings → Workspace profiles.
+- **Workspace profiles**, each with its own coloured icon: Standard, Heavy (local LLMs, image and video work), Research and Tasking (long unattended jobs). A profile sets how a workspace's tabs sleep, how much memory one tab may use, the low-memory alert and shell history; auto-continue, keeping the PC awake and sounds follow Settings, and workspace overrides (its header or ⋯ menu) win over both. A side-by-side table shows what each one sets; pick one from its icon, its header, its menu, or Settings → Workspace profiles.
 - **Resource monitor**: CPU, RAM, GPU and VRAM per workspace, in a compact footer on its card. A Resources view shows every process each tab started, with *End process*, and the throbac app's own use apart from the workspaces.
 - Folder, repo and git branch in each tab's header.
 
@@ -80,6 +82,10 @@ throbac needs **Claude Code**, installed separately: it doesn't come with throba
 - **Side quest**: ask side questions about a session without adding anything to it, on Haiku at high effort to start with (any model and effort from its menu).
 - **Assets**: the images, documents and links a chat used or made, in three lists (Images, Docs, Links), for this tab, this workspace or all. Docs also lists the project's own docs (Markdown and text at its root and in `docs/`, minus what git ignores), and picks up new ones, from a `git pull` say, on its own. Images as thumbnails, a list or details (size, pixels, when, where from). Drop files on the panel or paste to add them; select several to drag into the chat together; save one to the project.
 - **Pins** and **Notes**: snippets you keep, and notes for a tab or a whole workspace. Click a pin to go to it: its message, or its text found in the chat or terminal. One search box with the tab · workspace · all switch inside it.
+- **Files**: the workspace's folder as a tree beside the workspace list; click a file to open it.
+- **MCP**: the shown Claude tab's MCP servers, each with its status (connected, needs auth, failed) and how many tools it gives Claude (Chat view).
+- **throbac's MCP server**: one click in Settings adds it to Claude Code, so Claude can find your workspaces, notes, pins and assets ("where is my note on…"). Read-only, and Claude Code starts it itself: nothing listens on the network. Until it's added, a note a little after start offers it (with Don't ask again).
+- **Your sidebar, your way**: the ⋯ in its tab row shows, hides and reorders the tabs, and turns the Usage section on or off.
 
 ### Everything else
 - **Notifications**: sounds when Claude needs you (repeating until you're back) and a chime when a reply finishes in a tab you aren't looking at, plus Windows notifications.
@@ -116,11 +122,11 @@ On Linux: `~/.local/share/throbac` (workspaces and the log) and `~/.config/throb
 
 ## Feedback
 
-Found a bug, or have an idea? **[Open an issue](https://github.com/alirabbani97/throbac-releases/issues)**. All feedback is welcome, and it shapes what comes next.
+Found a bug, or have an idea? **[Open an issue](https://github.com/alirabbani97/throbac/issues)** on the code's repo. Pull requests are welcome too. All feedback shapes what comes next.
 
 ## License
 
-throbac is released under the [Apache License 2.0](LICENSE). It ships Microsoft's ConPTY (`conpty.dll`, `OpenConsole.exe`, MIT licence, [microsoft/terminal](https://github.com/microsoft/terminal)).
+throbac is free and open source, under the MIT license or the Apache License 2.0, at your choice ([the code and both licenses](https://github.com/alirabbani97/throbac#license)). It ships Microsoft's ConPTY (`conpty.dll`, `OpenConsole.exe`, MIT licence, [microsoft/terminal](https://github.com/microsoft/terminal)).
 
 throbac is an independent project. It is not made by, affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.
 
